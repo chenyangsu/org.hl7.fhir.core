@@ -281,12 +281,12 @@ class TurtleTests {
 
   @Test
   void test_LITERAL_LONG2_with_REVERSE_SOLIDUSNT() throws Exception {
-    doTest(TestingUtilities.resourceNameToFile("turtle", "LITERAL_LONG2_with_REVERSE_SOLIDUS.nt"), false);
+    doTest(TestingUtilities.resourceNameToFile("turtle", "LITERAL_LONG2_with_REVERSE_SOLIDUS.nt"), true);
   }
 
   @Test
   void test_LITERAL_LONG2_with_REVERSE_SOLIDUS() throws Exception {
-    doTest(TestingUtilities.resourceNameToFile("turtle", "LITERAL_LONG2_with_REVERSE_SOLIDUS.ttl"), false);
+    doTest(TestingUtilities.resourceNameToFile("turtle", "LITERAL_LONG2_with_REVERSE_SOLIDUS.ttl"), true);
   }
 
   @Test
@@ -397,7 +397,7 @@ class TurtleTests {
 
   @Test
   void test_literal_with_REVERSE_SOLIDUSNT() throws Exception {
-    doTest(TestingUtilities.resourceNameToFile("turtle", "literal_with_REVERSE_SOLIDUS.nt"), false);
+    doTest(TestingUtilities.resourceNameToFile("turtle", "literal_with_REVERSE_SOLIDUS.nt"), true);
   }
 
   @Test

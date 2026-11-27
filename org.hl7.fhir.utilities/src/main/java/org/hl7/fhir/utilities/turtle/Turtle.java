@@ -854,6 +854,14 @@ public class Turtle {
 			return c;
 		}
 
+		// true if the character at index is preceded by an odd number of backslashes
+		private boolean isEscaped(StringBuilder b, int index) {
+			int backslashes = 0;
+			while (index - backslashes > 0 && b.charAt(index - backslashes - 1) == '\\')
+				backslashes++;
+			return backslashes % 2 == 1;
+		}
+
     private void readNext(boolean postColon) throws FHIRFormatError {    
 			token = null;
 			type = null;
@@ -902,7 +910,7 @@ public class Turtle {
           if (ch == '"') {
             if (b.toString().equals("\"\"\"")) {
               end = "\"\"\"";
-            } else if (!b.toString().equals("\"\"") && b.toString().endsWith(end) && !b.toString().endsWith("\\" + end)) {
+            } else if (!b.toString().equals("\"\"") && b.toString().endsWith(end) && !isEscaped(b, b.length() - end.length())) {
               break;
             }
           }
@@ -922,7 +930,7 @@ public class Turtle {
 					b.append(ch);
 					if (b.toString().equals("'''"))
 						end = "'''";
-					else if (!b.toString().equals("''") && b.toString().endsWith(end))
+					else if (!b.toString().equals("''") && b.toString().endsWith(end) && !isEscaped(b, b.length() - end.length()))
 						break;
 				}
 				type = LexerTokenType.LITERAL;
